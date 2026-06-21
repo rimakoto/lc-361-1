@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #3D352F;
+  background-color: #FAF7F2;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #FAF7F2;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(255, 243, 176, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(184, 227, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(199, 240, 219, 0.2) 0%, transparent 40%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(61, 53, 47, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 53, 47, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 53, 47, 0.35);
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Sticky note rotation variations */
+.sticky-note {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.sticky-note:nth-child(3n) {
+  transform: rotate(-0.5deg);
+}
+
+.sticky-note:nth-child(3n+1) {
+  transform: rotate(0.8deg);
+}
+
+.sticky-note:nth-child(3n+2) {
+  transform: rotate(-0.3deg);
+}
+
+.sticky-note:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 4px 6px 16px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.12);
+}
+
+/* Tape decoration for sticky notes */
+.sticky-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 60px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Dragging styles */
+.dragging {
+  opacity: 0.8;
+  transform: rotate(3deg) scale(1.05);
+  box-shadow: 8px 12px 24px rgba(0,0,0,0.25);
+  z-index: 1000;
+}
+
+/* Drop zone highlight */
+.drop-highlight {
+  border: 2px dashed rgba(61, 53, 47, 0.4);
+  background: rgba(61, 53, 47, 0.03);
+}
+
+/* Completed note style */
+.note-completed {
+  opacity: 0.6;
+}
+
+.note-completed .note-content {
+  text-decoration: line-through;
+  color: #8B7E74;
+}
+
+/* Animations */
+@keyframes noteAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.note-appear {
+  animation: noteAppear 0.3s ease-out;
+}
+
+@keyframes noteDisappear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.note-disappear {
+  animation: noteDisappear 0.2s ease-in forwards;
+}
+
+/* Selection styles */
+::selection {
+  background: rgba(61, 53, 47, 0.15);
+}
+
+/* Focus styles */
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(61, 53, 47, 0.5);
+  outline-offset: 2px;
+}
